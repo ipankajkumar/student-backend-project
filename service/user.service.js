@@ -45,8 +45,7 @@ export const updateUserService = async (email, updateData) => {
     updateData.password = await bcrypt.hash(updateData.password, 10);
   }
 
-  Object.assign(user, updateData);
-  await user.save();
+  
 
   // Update Teacher/Student collection if role exists
   if (user.role === "teacher") {
